@@ -587,7 +587,7 @@
     <div class="diamond-contact">
         <button type="button" id="diamondContactToggle" aria-expanded="false" aria-controls="diamondContactLink"
             class="diamond-contact-toggle min-h-11 rounded-full border border-yellow-400/60 px-3 py-2 text-sm font-bold text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300">
-            <span id="diamondContactToggleText">找編董</span>
+            <span id="diamondContactToggleText">買鑽卡</span>
             <svg class="diamond-contact-arrow h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="m12 5-5 5 5 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -1050,7 +1050,7 @@
         diamondContactToggle.addEventListener('click', () => {
             const expanded = diamondContactToggle.getAttribute('aria-expanded') === 'true';
             diamondContactToggle.setAttribute('aria-expanded', String(!expanded));
-            diamondContactToggleText.textContent = expanded ? '找編董' : '收合';
+            diamondContactToggleText.textContent = expanded ? '買鑽卡' : '收合';
         });
 
         // Initialize the level menus without preselecting user data.
