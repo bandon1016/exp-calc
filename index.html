@@ -75,6 +75,17 @@
             min-width: 0;
         }
 
+        .quick-reference-dialog {
+            width: min(32rem, calc(100% - 2rem));
+            max-height: calc(100% - 2rem);
+            margin: auto;
+            overflow-y: auto;
+        }
+
+        .quick-reference-dialog::backdrop {
+            background: rgb(2 6 23 / 75%);
+        }
+
         .target-result-number {
             text-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
         }
@@ -284,6 +295,45 @@
                 </div>
             </div>
         </div>
+
+        <div class="mb-6 text-center">
+            <button type="button" id="openQuickReference" aria-haspopup="dialog" aria-controls="quickReferenceDialog"
+                class="rounded-lg border border-yellow-500/50 bg-yellow-500/10 px-4 py-2 text-sm font-bold text-yellow-300 transition-colors hover:bg-yellow-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">
+                快速對照表
+            </button>
+        </div>
+
+        <dialog id="quickReferenceDialog" aria-labelledby="quickReferenceTitle"
+            class="quick-reference-dialog rounded-xl border border-yellow-500/40 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6">
+            <header class="mb-5 flex items-center justify-between gap-4">
+                <h2 id="quickReferenceTitle" class="text-xl font-bold text-yellow-300">快速對照表</h2>
+                <form method="dialog">
+                    <button type="submit" autofocus
+                        class="rounded-md border border-slate-600 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400">
+                        關閉
+                    </button>
+                </form>
+            </header>
+
+            <div class="space-y-6">
+                <section aria-labelledby="sameLevelMergeTitle">
+                    <h3 id="sameLevelMergeTitle" class="mb-1 text-lg font-bold">同級合併</h3>
+                    <p id="sameLevelMergeBasis" class="mb-3 text-sm text-slate-300">雙方皆從同一等級的 0% 起算，表內為主角色增加的經驗進度。</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-700">
+                        <table aria-labelledby="sameLevelMergeTitle" aria-describedby="sameLevelMergeBasis" class="w-full text-sm">
+                            <thead class="bg-slate-800 text-slate-200">
+                                <tr>
+                                    <th scope="col" class="px-2 py-2.5 text-left sm:px-4">同級合併</th>
+                                    <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-right sm:px-4">保留 80%</th>
+                                    <th scope="col" class="whitespace-nowrap px-2 py-2.5 text-right sm:px-4">保留 100%</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sameLevelMergeRows" class="divide-y divide-slate-700"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </dialog>
 
         <!-- Main Content Area: A + B => C -->
         <div class="flex flex-col lg:flex-row items-stretch justify-center gap-4 relative mb-6">
@@ -696,6 +746,26 @@
             return previousLevelData ? previousLevelData.cumulative : null;
         }
 
+        function initializeQuickReference() {
+            const rows = xpTable.filter(({ level }) => level >= 88).map(({ level, upgrade }) => {
+                const startExp = getLevelStartExp(level);
+                const retainedPercent = ratio => (startExp * ratio / upgrade * 100).toFixed(4);
+
+                return `
+                    <tr>
+                        <th scope="row" class="px-2 py-2.5 text-left font-medium sm:px-4">${level} 級吃 ${level} 級</th>
+                        <td class="whitespace-nowrap px-2 py-2.5 text-right tabular-nums text-yellow-300 sm:px-4">+${retainedPercent(0.8)}%</td>
+                        <td class="whitespace-nowrap px-2 py-2.5 text-right tabular-nums text-yellow-300 sm:px-4">+${retainedPercent(1)}%</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('sameLevelMergeRows').innerHTML = rows.join('');
+
+            const dialog = document.getElementById('quickReferenceDialog');
+            document.getElementById('openQuickReference').addEventListener('click', () => dialog.showModal());
+        }
+
         function formatWholeNumber(value) {
             return new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 0 }).format(value);
         }
@@ -898,6 +968,7 @@
         // Initialize the level menus without preselecting user data.
         window.onload = () => {
             initializeTargetLevelSelects();
+            initializeQuickReference();
             calculateMerge();
             calculateTargetTime();
         }
