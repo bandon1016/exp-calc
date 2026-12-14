@@ -12,6 +12,7 @@
             font-family: 'Noto Sans TC', sans-serif;
             background-color: #0f172a; /* Slate 900 */
             color: #e2e8f0; /* Slate 200 */
+            padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
         }
 
         .gold-text {
@@ -84,6 +85,13 @@
 
         .quick-reference-dialog::backdrop {
             background: rgb(2 6 23 / 75%);
+        }
+
+        .diamond-contact-link {
+            position: fixed;
+            right: calc(1rem + env(safe-area-inset-right, 0px));
+            bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+            z-index: 20;
         }
 
         .target-result-number {
@@ -263,7 +271,7 @@
   gtag('config', 'G-BS3MLPQBVB');
 </script>
 
-<body class="min-h-screen flex flex-col items-center justify-center p-4">
+<body class="min-h-screen flex flex-col items-center justify-center px-4 pt-4">
 
     <div class="w-full max-w-7xl">
         <!-- Header -->
@@ -518,6 +526,11 @@
         </section>
 
     </div>
+
+    <a href="https://lin.ee/2YOJMghc1" target="_blank" rel="noopener noreferrer"
+        class="diamond-contact-link inline-flex min-h-11 items-center rounded-full border border-yellow-400 bg-yellow-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300">
+        儲鑽買鑽卡 找編董
+    </a>
 
     <script>
         // Data derived from the user's latest CSV file (Up to Level 93)
